@@ -1,6 +1,6 @@
 Name:           at-spi2-core
 Version:        2.8.0
-Release:        4%{?dist}
+Release:        6%{?dist}
 Summary:        Protocol definitions and daemon for D-Bus at-spi
 
 Group:          System Environment/Libraries
@@ -81,6 +81,12 @@ rm $RPM_BUILD_ROOT%{_libdir}/libatspi.la
 %{_libdir}/pkgconfig/atspi-2.pc
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 2.8.0-6
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 2.8.0-5
+- Mass rebuild 2013-12-27
+
 * Wed Oct 30 2013 Rui Matos <rmatos@redhat.com> - 2.8.0-4
 - Resolves: rhbz#1022934 atspi_component_contains uses incorrect method signature
 
