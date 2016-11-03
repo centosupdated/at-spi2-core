@@ -1,13 +1,17 @@
 Name:           at-spi2-core
-Version:        2.8.0
-Release:        6%{?dist}
+Version:        2.14.1
+Release:        2%{?dist}
 Summary:        Protocol definitions and daemon for D-Bus at-spi
 
 Group:          System Environment/Libraries
 License:        LGPLv2+
 URL:            http://www.linuxfoundation.org/en/AT-SPI_on_D-Bus
-Source0:        http://download.gnome.org/sources/at-spi2-core/2.8/%{name}-%{version}.tar.xz
-Patch0:         0001-Fix-atspi_component_contains.patch
+Source0:        http://download.gnome.org/sources/at-spi2-core/2.14/%{name}-%{version}.tar.xz
+
+Patch0:   0001-Don-t-crash-when-trying-to-set-an-invalid-state.patch
+Patch1:   0002-registryd-Avoid-crashing-with-a-NULL-keystring.patch
+Patch2:   0003-Fix-atspi_table_cell_get_position.patch
+Patch3:   0004-atspi-event-listener-Plug-a-memory-leak.patch
 
 BuildRequires:  dbus-devel
 BuildRequires:  dbus-glib-devel
@@ -35,7 +39,7 @@ ORBIT / CORBA for its transport protocol.
 %package devel
 Summary: Development files and headers for at-spi2-core
 Group: Development/Libraries
-Requires: %{name} = %{version}-%{release}
+Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %description devel
 The at-spi2-core-devel package includes the header files and
@@ -44,6 +48,9 @@ API documentation for libatspi.
 %prep
 %setup -q
 %patch0 -p1
+%patch1 -p1
+%patch2 -p1
+%patch3 -p1
 
 %build
 autoreconf -v --install --force
@@ -81,20 +88,95 @@ rm $RPM_BUILD_ROOT%{_libdir}/libatspi.la
 %{_libdir}/pkgconfig/atspi-2.pc
 
 %changelog
-* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 2.8.0-6
-- Mass rebuild 2014-01-24
+* Wed Apr  6 2016 Rui Matos <rmatos@redhat.com> - 2.14.1-2
+- Fixes for coverity scan issues
 
-* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 2.8.0-5
-- Mass rebuild 2013-12-27
+* Mon Nov 10 2014 Kalev Lember <kalevlember@gmail.com> - 2.14.1-1
+- Update to 2.14.1
 
-* Wed Oct 30 2013 Rui Matos <rmatos@redhat.com> - 2.8.0-4
-- Resolves: rhbz#1022934 atspi_component_contains uses incorrect method signature
+* Mon Sep 22 2014 Kalev Lember <kalevlember@gmail.com> - 2.14.0-1
+- Update to 2.14.0
 
-* Sun Jul 28 2013 Rui Matos <rmatos@redhat.com> - 2.8.0-3
+* Tue Sep 16 2014 Kalev Lember <kalevlember@gmail.com> - 2.13.92-1
+- Update to 2.13.92
+
+* Tue Aug 19 2014 Kalev Lember <kalevlember@gmail.com> - 2.13.90-1
+- Update to 2.13.90
+
+* Fri Aug 15 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2.13.4-3
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_22_Mass_Rebuild
+
+* Tue Jul 22 2014 Kalev Lember <kalevlember@gmail.com> - 2.13.4-2
+- Rebuilt for gobject-introspection 1.41.4
+
+* Sun Jul 20 2014 Kalev Lember <kalevlember@gmail.com> - 2.13.4-1
+- Update to 2.13.4
+
+* Sat Jun 07 2014 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 2.13.1-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_21_Mass_Rebuild
+
+* Tue Apr 29 2014 Richard Hughes <rhughes@redhat.com> - 2.13.1-1
+- Update to 2.13.1
+
+* Sat Apr 05 2014 Kalev Lember <kalevlember@gmail.com> - 2.12.0-2
+- Tighten -devel deps
+
+* Mon Mar 24 2014 Richard Hughes <rhughes@redhat.com> - 2.12.0-1
+- Update to 2.12.0
+
+* Tue Mar 18 2014 Richard Hughes <rhughes@redhat.com> - 2.11.92-1
+- Update to 2.11.92
+
+* Tue Mar 04 2014 Richard Hughes <rhughes@redhat.com> - 2.11.91-1
+- Update to 2.11.91
+
+* Wed Feb 19 2014 Richard Hughes <rhughes@redhat.com> - 2.11.90-1
+- Update to 2.11.90
+
+* Tue Feb 04 2014 Richard Hughes <rhughes@redhat.com> - 2.11.5-1
+- Update to 2.11.5
+
+* Tue Dec 17 2013 Richard Hughes <rhughes@redhat.com> - 2.11.3-1
+- Update to 2.11.3
+
+* Tue Nov 19 2013 Richard Hughes <rhughes@redhat.com> - 2.11.2-1
+- Update to 2.11.2
+
+* Mon Nov 04 2013 Kalev Lember <kalevlember@gmail.com> - 2.11.1-1
+- Update to 2.11.1
+
+* Mon Oct 28 2013 Richard Hughes <rhughes@redhat.com> - 2.10.1-1
+- Update to 2.10.1
+
+* Tue Sep 24 2013 Kalev Lember <kalevlember@gmail.com> - 2.10.0-1
+- Update to 2.10.0
+
+* Tue Sep 17 2013 Kalev Lember <kalevlember@gmail.com> - 2.9.92-1
+- Update to 2.9.92
+
+* Tue Sep 03 2013 Kalev Lember <kalevlember@gmail.com> - 2.9.91-1
+- Update to 2.9.91
+
+* Thu Aug 22 2013 Kalev Lember <kalevlember@gmail.com> - 2.9.90-1
+- Update to 2.9.90
+
+* Fri Aug 09 2013 Kalev Lember <kalevlember@gmail.com> - 2.9.5-1
+- Update to 2.9.5
+
+* Sun Jul 28 2013 Rui Matos <rmatos@redhat.com> - 2.9.4-3
 - Pass --force to autoreconf to be sure it does what we want
 
-* Sat Jul 20 2013 Rui Matos <rmatos@redhat.com> - 2.8.0-2
+* Sat Jul 20 2013 Rui Matos <rmatos@redhat.com> - 2.9.4-2
 - Run autoreconf instead of a sed hack to avoid RPATH embedding
+
+* Tue Jul 16 2013 Richard Hughes <rhughes@redhat.com> - 2.9.4-1
+- Update to 2.9.4
+
+* Thu Jun 20 2013 Kalev Lember <kalevlember@gmail.com> - 2.9.3-1
+- Update to 2.9.3
+
+* Sun Jun 02 2013 Kalev Lember <kalevlember@gmail.com> - 2.9.2-1
+- Update to 2.9.2
 
 * Mon Mar 25 2013 Kalev Lember <kalevlember@gmail.com> - 2.8.0-1
 - Update to 2.8.0
