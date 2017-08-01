@@ -1,17 +1,11 @@
 Name:           at-spi2-core
-Version:        2.14.1
-Release:        2%{?dist}
+Version:        2.22.0
+Release:        1%{?dist}
 Summary:        Protocol definitions and daemon for D-Bus at-spi
 
-Group:          System Environment/Libraries
 License:        LGPLv2+
 URL:            http://www.linuxfoundation.org/en/AT-SPI_on_D-Bus
-Source0:        http://download.gnome.org/sources/at-spi2-core/2.14/%{name}-%{version}.tar.xz
-
-Patch0:   0001-Don-t-crash-when-trying-to-set-an-invalid-state.patch
-Patch1:   0002-registryd-Avoid-crashing-with-a-NULL-keystring.patch
-Patch2:   0003-Fix-atspi_table_cell_get_position.patch
-Patch3:   0004-atspi-event-listener-Plug-a-memory-leak.patch
+Source0:        http://download.gnome.org/sources/at-spi2-core/2.22/%{name}-%{version}.tar.xz
 
 BuildRequires:  dbus-devel
 BuildRequires:  dbus-glib-devel
@@ -23,6 +17,7 @@ BuildRequires:  libXext-devel
 BuildRequires:  libXi-devel
 BuildRequires:  autoconf automake libtool
 BuildRequires:  intltool
+BuildRequires:  systemd
 
 Requires:       dbus
 
@@ -38,7 +33,6 @@ ORBIT / CORBA for its transport protocol.
 
 %package devel
 Summary: Development files and headers for at-spi2-core
-Group: Development/Libraries
 Requires: %{name}%{?_isa} = %{version}-%{release}
 
 %description devel
@@ -47,10 +41,6 @@ API documentation for libatspi.
 
 %prep
 %setup -q
-%patch0 -p1
-%patch1 -p1
-%patch2 -p1
-%patch3 -p1
 
 %build
 autoreconf -v --install --force
@@ -59,7 +49,7 @@ make %{?_smp_mflags}
 
 
 %install
-make install DESTDIR=$RPM_BUILD_ROOT
+%make_install
 
 %{find_lang} %{name}
 
@@ -69,15 +59,18 @@ rm $RPM_BUILD_ROOT%{_libdir}/libatspi.la
 %postun -p /sbin/ldconfig
 
 %files -f %{name}.lang
-%doc COPYING AUTHORS README
+%license COPYING
+%doc AUTHORS README
 %{_libexecdir}/at-spi2-registryd
-%{_datadir}/dbus-1/services/org.a11y.atspi.Registry.service
-%{_sysconfdir}/at-spi2
+%dir %{_datadir}/defaults/at-spi2
+%{_datadir}/defaults/at-spi2/accessibility.conf
 %{_sysconfdir}/xdg/autostart/at-spi-dbus-bus.desktop
 %{_libdir}/libatspi.so.*
 %{_libdir}/girepository-1.0/Atspi-2.0.typelib
 %{_libexecdir}/at-spi-bus-launcher
+%{_datadir}/dbus-1/accessibility-services/org.a11y.atspi.Registry.service
 %{_datadir}/dbus-1/services/org.a11y.Bus.service
+%{_userunitdir}/at-spi-dbus-bus.service
 
 
 %files devel
@@ -88,6 +81,10 @@ rm $RPM_BUILD_ROOT%{_libdir}/libatspi.la
 %{_libdir}/pkgconfig/atspi-2.pc
 
 %changelog
+* Mon Sep 26 2016 Kalev Lember <klember@redhat.com> - 2.22.0-1
+- Update to 2.22.0
+- Resolves: #1386816
+
 * Wed Apr  6 2016 Rui Matos <rmatos@redhat.com> - 2.14.1-2
 - Fixes for coverity scan issues
 
