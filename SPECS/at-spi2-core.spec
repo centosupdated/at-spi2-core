@@ -1,22 +1,20 @@
 Name:           at-spi2-core
-Version:        2.22.0
+Version:        2.28.0
 Release:        1%{?dist}
 Summary:        Protocol definitions and daemon for D-Bus at-spi
 
 License:        LGPLv2+
 URL:            http://www.linuxfoundation.org/en/AT-SPI_on_D-Bus
-Source0:        http://download.gnome.org/sources/at-spi2-core/2.22/%{name}-%{version}.tar.xz
+Source0:        http://download.gnome.org/sources/at-spi2-core/2.28/%{name}-%{version}.tar.xz
 
 BuildRequires:  dbus-devel
-BuildRequires:  dbus-glib-devel
+BuildRequires:  gettext
 BuildRequires:  glib2-devel
 BuildRequires:  gobject-introspection-devel
+BuildRequires:  gtk-doc
 BuildRequires:  libXtst-devel
-BuildRequires:  libXevie-devel
-BuildRequires:  libXext-devel
 BuildRequires:  libXi-devel
-BuildRequires:  autoconf automake libtool
-BuildRequires:  intltool
+BuildRequires:  meson
 BuildRequires:  systemd
 
 Requires:       dbus
@@ -43,17 +41,13 @@ API documentation for libatspi.
 %setup -q
 
 %build
-autoreconf -v --install --force
-%configure --with-dbus-daemondir=/bin
-make %{?_smp_mflags}
-
+%meson -Denable_docs=true
+%meson_build
 
 %install
-%make_install
+%meson_install
 
 %{find_lang} %{name}
-
-rm $RPM_BUILD_ROOT%{_libdir}/libatspi.la
 
 %post -p /sbin/ldconfig
 %postun -p /sbin/ldconfig
@@ -62,10 +56,12 @@ rm $RPM_BUILD_ROOT%{_libdir}/libatspi.la
 %license COPYING
 %doc AUTHORS README
 %{_libexecdir}/at-spi2-registryd
+%dir %{_datadir}/defaults
 %dir %{_datadir}/defaults/at-spi2
 %{_datadir}/defaults/at-spi2/accessibility.conf
 %{_sysconfdir}/xdg/autostart/at-spi-dbus-bus.desktop
 %{_libdir}/libatspi.so.*
+%dir %{_libdir}/girepository-1.0
 %{_libdir}/girepository-1.0/Atspi-2.0.typelib
 %{_libexecdir}/at-spi-bus-launcher
 %{_datadir}/dbus-1/accessibility-services/org.a11y.atspi.Registry.service
@@ -76,11 +72,16 @@ rm $RPM_BUILD_ROOT%{_libdir}/libatspi.la
 %files devel
 %{_libdir}/libatspi.so
 %{_datadir}/gtk-doc/html/libatspi
+%dir %{_datadir}/gir-1.0
 %{_datadir}/gir-1.0/Atspi-2.0.gir
 %{_includedir}/at-spi-2.0
 %{_libdir}/pkgconfig/atspi-2.pc
 
 %changelog
+* Tue Mar 13 2018 Kalev Lember <klember@redhat.com> - 2.28.0-1
+- Update to 2.28.0
+- Resolves: #1567145
+
 * Mon Sep 26 2016 Kalev Lember <klember@redhat.com> - 2.22.0-1
 - Update to 2.22.0
 - Resolves: #1386816
